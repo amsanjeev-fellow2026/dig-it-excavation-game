@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Dig It! Excavation Explorers</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b1a4a;--pink:#ff4f8b;--sun:#ffd23f;--grass:#4cc241;--pur:#6a3df0}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{font-size:min(1.5vw,2.6vh)}@media(max-width:700px){html{font-size:3.8vw}}
+html,body{height:100%;overflow:hidden}
+body{font-family:Fredoka,"Comic Sans MS",system-ui,sans-serif;color:var(--ink);background:var(--ink);user-select:none}
+button{font:inherit;font-weight:700;font-size:1.2rem;padding:.5rem 1.2rem;border:.22rem solid var(--ink);border-radius:1.2rem;background:var(--sun);color:var(--ink);box-shadow:0 .35rem 0 var(--ink);cursor:pointer;touch-action:manipulation}
+button:active{transform:translateY(.25rem);box-shadow:0 .1rem 0 var(--ink)}button:disabled{opacity:.5}
+.pk{background:var(--pink);color:#fff}.gr2{background:var(--grass)}.on{background:var(--pur);color:#fff}
+#app{position:fixed;inset:0;display:flex;flex-direction:column}
+#bar{display:flex;gap:.5rem;align-items:center;padding:.35rem .6rem;background:#150a38;flex-wrap:wrap}
+#bar button{font-size:1rem;padding:.25rem .8rem;box-shadow:0 .2rem 0 #000}#who{color:var(--sun);font-size:1.3rem;flex:1}
+.pill{background:#fff;border:.18rem solid var(--ink);border-radius:2rem;padding:.1rem .8rem;font-weight:700}
+#view{flex:1;position:relative;overflow:hidden}#foot{text-align:center;font-size:.75rem;color:#ffd9a0;background:#150a38;padding:.15rem}
+.scr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:.8rem;padding:1rem;text-align:center;overflow:auto}
+.card{background:#fffaf0;border:.3rem solid var(--ink);border-radius:1.8rem;padding:1.1rem 1.6rem;max-width:56rem;box-shadow:0 .6rem 0 rgba(0,0,0,.3);animation:zoom .4s cubic-bezier(.3,1.6,.5,1);flex-shrink:0;position:relative}
+.col{display:flex;flex-direction:column;gap:.6rem;align-items:center}.row{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;align-items:center}
+@keyframes zoom{from{transform:scale(.3) rotate(-8deg);opacity:0}}@keyframes bob{50%{transform:translateY(-.6rem) rotate(8deg)}}.bob{animation:bob 1.6s ease-in-out infinite}
+h1{font-size:6rem;line-height:.9;color:var(--sun);-webkit-text-stroke:.3rem var(--ink);paint-order:stroke fill;text-shadow:0 .5rem 0 var(--pink);animation:wob 2.4s ease-in-out infinite}
+@keyframes wob{50%{transform:rotate(3deg) scale(1.04)}}h2{font-size:2rem;color:var(--pur)}p{font-size:1.2rem;line-height:1.35}.sm{font-size:.95rem}.err{color:#c0261c;font-weight:700}
+input,textarea{font:inherit;font-size:1.5rem;padding:.5rem 1rem;border:.22rem solid var(--ink);border-radius:1.2rem;text-align:center;width:min(22rem,90%)}textarea{text-align:left;font-size:1.1rem;width:min(30rem,90%)}
+.bgl{position:absolute;inset:0;overflow:hidden;pointer-events:none}.home{background:linear-gradient(#ff9a5a,#ffd98a 45%,#e0a85a 45.1%,#b5703a)}
+.sun{position:absolute;right:8%;top:6%;font-size:4rem;animation:spin 16s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.cl{position:absolute;left:-12%;font-size:3rem;font-style:normal;animation:drift 40s linear infinite;pointer-events:none}@keyframes drift{to{left:112%}}
+.bd{position:absolute;top:12%;font-style:normal;font-size:1.5rem;animation:fl 11s linear infinite}@keyframes fl{from{left:-5%}50%{transform:translateY(-1.2rem)}to{left:105%}}
+.walker{position:absolute;bottom:4%;font-size:3rem;animation:walk 14s linear infinite;pointer-events:none}@keyframes walk{from{left:-8%}to{left:105%}}
+.mote{position:absolute;bottom:-1rem;border-radius:50%;background:rgba(255,230,160,.7);animation:rise linear infinite}@keyframes rise{to{transform:translateY(-110vh)}}
+.sites{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;width:min(100%,60rem)}
+.site{display:flex;flex-direction:column;align-items:center;gap:.1rem;background:#fff;min-height:9rem}.site:nth-child(odd){transform:rotate(-1.5deg)}.site:nth-child(even){transform:rotate(1.5deg)}.site .e{font-size:3rem;animation:bob 2.5s infinite}
+.act{position:absolute;inset:0;display:flex;flex-direction:column;gap:.5rem;padding:.5rem .7rem;background:linear-gradient(#3a1f6e,#150a38)}
+.ask{background:#fff;border:.22rem solid var(--ink);border-radius:1.2rem;padding:.4rem 1rem;font-weight:600;font-size:1.15rem;text-align:center}
+.scene{flex:1;min-height:0;position:relative;border:.3rem solid var(--ink);border-radius:1.5rem;overflow:hidden;background:linear-gradient(var(--s0),var(--s1) 40%)}
+.hz{position:absolute;left:0;right:0;top:22%;display:flex;justify-content:space-around;font-size:3rem;opacity:.6}
+.grd{position:absolute;left:0;right:0;top:40%;bottom:0;display:flex;flex-direction:column;border-top:.5rem solid var(--grass)}
+.bn{flex:1;position:relative}.b0{background:radial-gradient(#fff4 2px,transparent 3px) 0 0/14px 14px,var(--c0)}.b1{background:repeating-linear-gradient(0deg,#0003 0 3px,transparent 3px 10px),var(--c1)}.b2{background:radial-gradient(#0007 3px,transparent 4px) 0 0/16px 16px,#5a3d26}
+.bn i{position:absolute;left:.5rem;top:.2rem;font-size:.85rem;color:#fff;font-style:normal;font-weight:700;text-shadow:0 1px 3px #000}
+.pit{position:absolute;left:calc(var(--px,50%) - 9%);width:18%;top:40%;height:0;background:linear-gradient(90deg,#150c07,#2b1a10 50%,#150c07);box-shadow:inset 0 .8rem 1rem #000a;transition:height .5s cubic-bezier(.3,1.4,.5,1);z-index:2;overflow:hidden}
+.rays{position:absolute;left:50%;bottom:-3rem;width:9rem;height:9rem;margin-left:-4.5rem;background:repeating-conic-gradient(#ffd23f66 0 12deg,transparent 12deg 30deg);border-radius:50%;opacity:0;animation:spin 6s linear infinite}.pit.rdy .rays{opacity:1}
+.art{position:absolute;left:50%;bottom:.2rem;transform:translateX(-50%);font-size:3.2rem;background:none;border:0;box-shadow:none;opacity:0;padding:0}
+.art.dim{opacity:.4;filter:brightness(.3)}.art.rdy{opacity:1;filter:drop-shadow(0 0 1rem #ffd23f);animation:pop .6s infinite alternate}.art.crk{filter:grayscale(1)}@keyframes pop{to{transform:translateX(-50%) translateY(-.4rem) scale(1.2)}}
+.pile{position:absolute;left:calc(var(--px,50%) + 9.5%);top:calc(40% - 3rem);width:9%;height:3rem;background:var(--c0);border-radius:50% 50% 0 0;transform-origin:bottom;transform:scale(var(--pl,.2));transition:transform .5s;z-index:1}
+.flag{position:absolute;top:calc(40% - 2rem);font-size:1.8rem;font-style:normal;animation:bob 1.2s infinite}
+.ch{position:absolute;bottom:60%;transition:left .9s ease-in-out;font-size:2.8rem;display:flex;flex-direction:column;align-items:center;z-index:3;line-height:1;animation:idle 2s ease-in-out infinite}.ch small{font-size:1.4rem}@keyframes idle{50%{transform:translateY(-.25rem)}}
+.ch.hit{animation:lean .5s}@keyframes lean{40%{transform:translateY(.3rem)}}.ch small{display:block;transform-origin:50% 100%}.ch.hit small{animation:stk .5s}.ch.rt.hit small{animation:stkr .5s}@keyframes stk{35%{transform:translate(.6rem,-1.2rem) rotate(-70deg)}70%{transform:translate(1.6rem,.9rem) rotate(50deg)}}@keyframes stkr{35%{transform:translate(-.6rem,-1.2rem) rotate(70deg)}70%{transform:translate(-1.6rem,.9rem) rotate(-50deg)}}.ch.walk{animation:wk .25s infinite}@keyframes wk{50%{transform:translateY(-.4rem)}}
+.clod{position:absolute;left:var(--px,50%);top:40%;font-style:normal;font-size:1.2rem;z-index:4;animation:fly .8s ease-out forwards}@keyframes fly{50%{transform:translate(calc(var(--dx)/2),-5rem)}to{transform:translate(var(--dx),-.5rem);opacity:.2}}
+.pow{position:absolute;left:var(--px,50%);top:26%;font-size:2.4rem;font-weight:700;color:var(--sun);-webkit-text-stroke:.2rem var(--ink);paint-order:stroke fill;z-index:6;white-space:nowrap;animation:pw .9s ease-out forwards;pointer-events:none}@keyframes pw{0%{transform:translateX(-50%) scale(.2);opacity:0}25%{transform:translateX(-50%) scale(1.3);opacity:1}to{transform:translateX(-50%) translateY(-3rem);opacity:0}}
+.dp{position:absolute;left:.5rem;top:.5rem}.spot{display:none;position:absolute;top:calc(40% - 3.6rem);transform:translateX(-50%);z-index:5;flex-direction:column;align-items:center;padding:.2rem .7rem;font-size:.9rem;background:#fff;animation:spb 1s ease-in-out infinite;box-shadow:0 .25rem 0 var(--ink),0 0 1.4rem #ffd23f}.spot b{font-size:1.8rem;line-height:1}.spot::after{content:"";position:absolute;bottom:-1.1rem;width:3.8rem;height:.8rem;border-radius:50%;background:#ffd23f;box-shadow:0 0 1rem #ffd23f;animation:ringp 1s infinite}.scene.pickm .spot{display:flex}@keyframes spb{50%{transform:translateX(-50%) translateY(-.4rem)}}@keyframes ringp{50%{transform:scale(1.5);opacity:.3}}.shk{animation:shk .3s}@keyframes shk{25%{transform:translate(-5px,3px)}75%{transform:translate(5px,-3px)}}
+.steps{display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap}.steps span{background:#fff;border:.18rem solid var(--ink);border-radius:.8rem;padding:.1rem .7rem;font-weight:700;opacity:.55}.steps .now{opacity:1;background:var(--sun)}.steps .ok{opacity:1;background:#b8f5b0}
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}.tl{display:flex;flex-direction:column;align-items:center;line-height:1.1;padding:.3rem}.tl small{font-size:.75rem;font-weight:600}
+.tray{display:flex;gap:.5rem;justify-content:center;min-height:3rem}.tray span{width:3rem;height:3rem;border:.18rem solid var(--ink);border-radius:.8rem;background:#fff;display:grid;place-items:center;font-size:1.8rem}
+#modal{position:fixed;inset:0;background:rgba(21,10,56,.75);display:flex;align-items:center;justify-content:center;padding:1rem;z-index:60}#modal .card{max-height:94vh;overflow:auto;text-align:center;min-width:min(26rem,90vw)}
+.opt{width:100%;font-size:1.05rem;margin:.3rem 0}.big{font-size:5rem}
+.mus{display:grid;grid-template-columns:repeat(auto-fill,minmax(7rem,1fr));gap:.6rem;width:100%}.mus div{background:#fff;border:.18rem solid var(--ink);border-radius:1rem;padding:.3rem;font-size:.85rem;font-weight:600}.mus i{font-style:normal;font-size:2rem;display:block}
+.cf{position:fixed;top:-2rem;z-index:90;pointer-events:none;animation:cf 3s linear forwards}@keyframes cf{to{transform:translateY(110vh) rotate(720deg)}}
+.fin{background:radial-gradient(#4b1d8a,#150a38 80%);color:#fff}.fin .card{color:var(--ink)}
+.rayss{position:absolute;left:50%;top:30%;width:90rem;height:90rem;margin:-45rem;background:repeating-conic-gradient(#ffd23f33 0 8deg,transparent 8deg 24deg);animation:spin 30s linear infinite;pointer-events:none}
+.tw{position:absolute;font-style:normal;animation:tw 2s infinite alternate}@keyframes tw{to{opacity:.2;transform:scale(.4)}}
+.burst{position:absolute;z-index:3}.burst i{position:absolute;width:.7rem;height:.7rem;border-radius:50%;animation:bs 1.3s ease-out forwards}@keyframes bs{to{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}}
+.fin h1{font-size:5rem;color:var(--sun)}.fin h1 span{display:inline-block;animation:letter 1.6s ease-in-out infinite}@keyframes letter{50%{transform:translateY(-.8rem) rotate(-6deg)}}
+.trophy{font-size:7rem;animation:troph 2s ease-in-out infinite;filter:drop-shadow(0 0 2rem #ffd23f)}@keyframes troph{50%{transform:scale(1.15) rotate(6deg)}}
+.cert{background:linear-gradient(135deg,#fff7c2,#ffe27a);border:.4rem double var(--ink);border-radius:1.2rem;padding:.6rem 1.4rem;font-weight:700;font-size:1.3rem}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #cbb;padding:.25rem .6rem;text-align:left}
+@media(max-width:700px){h1{font-size:3.4rem}.sites{grid-template-columns:repeat(2,1fr)}.fin h1{font-size:2.6rem}.trophy{font-size:4rem}}
+.scr,#modal .card{overflow:hidden}.lbg{display:grid;grid-template-columns:repeat(var(--c,2),1fr);gap:.15rem 1rem;width:100%;text-align:left;font-size:1rem}.lbg div{display:flex;gap:.4rem}.lbg span{flex:1}
+</style></head><body>
+<div id="app"><div id="bar"></div><div id="view"></div><div id="foot">© 2026 Dig It! Excavation Explorers | Developed by AMSanjeev (Teach For India Fellow 2026–28)</div></div>
+<script>
+'use strict';
+const FB={project:'maths-penalty-cup',key:'AIzaSyAMsz-GB8WmGNUYjod6fquQJMYBQPJeOGs'};
+const fbUrl=c=>`https://firestore.googleapis.com/v1/projects/${FB.project}/databases/(default)/documents/classes/${c}?key=${FB.key}`,fmt=c=>c.slice(0,4)+'-'+c.slice(4);
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],R=(a,b)=>a+Math.random()*(b-a),rnd=n=>Math.floor(Math.random()*n),shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const st={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const SITES=[
+{n:'Pyramids of Egypt',w:'Egypt',e:'🔺',c:['#f0cf7a','#d9a94e'],sky:['#ff9a5a','#ffe9a8'],hz:'🔺 🐪 🔺',it:[['👑','Small pyramid for the Queens','Small pyramids were made for the Queens.','Queens were important and were buried with honour.'],['⚰️','Royal tomb','Huge tombs were built to bury the royal family.','The royal family was buried in grand tombs.'],['💀','Skeleton','Skeletons in the pyramids tell us the average height and age of the people.','How tall people were and how old they lived.']]},
+{n:'Indus Civilisation',w:'Harappan site',e:'🧱',c:['#b9703f','#8a4d2a'],sky:['#7ed4ff','#d6f3ff'],hz:'🌾 🏛️ 🌾',it:[['🧱','Baked bricks','Baked bricks were found underground.','People made strong baked bricks to build their city.'],['🚰','Well and drain','Houses had wells and a drainage system that sent waste water to closed drains.','The city was well planned, with wells and closed drains.'],['🌾','Granary','The city had advanced granaries.','People stored grain, so the city was well organised.'],['🛁','Great Bath','The Great Bath and protective walls show the city was very advanced.','The city was very advanced for its time.']]},
+{n:'Adichanallur',w:'Thoothukudi District',e:'🏺',c:['#a8613a','#7c4224'],sky:['#9be1ff','#e8fbff'],hz:'🌴 🏺 🌴',it:[['🏺','Urns and pottery','Red Ware and Black Ware pots show people were skilful at making pottery.','People were skilful at making pottery.'],['⚔️','Iron swords and spears','Iron implements, daggers, swords, spears and arrows were unearthed.','People knew how to work iron to make weapons.'],['🐘','Bronze animals','Bronze tigers, antelopes and elephants were unearthed.','People made bronze objects of animals they knew.'],['📿','Beads and gold','Stone beads and a few gold ornaments were found.','People were skilful at working stone and making ornaments.']]},
+{n:'Arikamedu',w:'near Puducherry',e:'🪔',c:['#e3c58b','#c49a5c'],sky:['#6ec6ff','#c9f0ff'],hz:'⛵ 🌊 🌴',it:[['🪔','Roman lamp','Roman lamps show the village had trade with Rome.','The village traded with Rome.'],['🍷','Wine container','Roman wine containers were found.','Goods from far away reached the village by trade.'],['💎','Glass beads and gems','Glass, stone beads and gems were unearthed.','Traders brought beautiful things from other lands.'],['🍽️','Cutlery and crockery','Cutlery and crockery from far away were found here.','People used new kinds of dishes brought by traders.']]},
+{n:'Keeladi',w:'Sivagangai District',e:'📜',c:['#8f6a45','#664527'],sky:['#8fd3ff','#f0fbff'],hz:'🌳 🏘️ 🌳',it:[['📜','Tamil-Brahmi pottery','Pottery with Tamil-Brahmi writing was unearthed.','People of the Sangam Age could read and write.'],['🎲','Ivory dice','Ivory dice were found. People played games long ago!','People played games for fun.'],['🐚','Shell bangles','Shell bangles were unearthed.','People wore ornaments made from shells.'],['🧱','Brick buildings','Brick buildings and a well laid-out drainage system were found.','It was a developed town with brick houses and drains.']]},
+{n:'Senthurai (Bonus)',w:'Ariyalur District',e:'🥚',c:['#b58a5a','#7b5733'],sky:['#c3a6ff','#ffd9f0'],hz:'🌿 🥚 🦕',it:[['🥚','Dinosaur egg','Dinosaur eggs were discovered at Senthurai in Ariyalur district!','Dinosaurs once lived in this area.'],['🦴','Fossil bone','Fossils were found here.','Huge animals once lived here.'],['🥚','Dinosaur egg nest','A nest of eggs was discovered.','Dinosaurs laid eggs in this area.']]}];
+const ALLT=SITES.flatMap(s=>s.it.map(i=>i[3]));
+const LY=[{t:'s',need:3,m:'Layer 1: soft topsoil. Which tool would you use?'},{t:'p',need:3,m:'Topsoil cleared! Layer 2 is hard, packed clay. Careful choice!'},{t:'b',need:4,m:'Layer 3: the artefact layer! Gentle tools only!'}];
+const TN={s:'shovel',p:'pickaxe',b:'brush'},POW={s:['THUD!','SCOOP!'],p:['CLANG!','BAM!'],b:['SWISH!','SWEEP!']};
+const SPOTS=[30,42,50,58,70];
+const CH=[['s',13,'🧑‍🌾','🥄'],['p',26,'👷','⛏️'],['b',66,'🧑‍🔬','🖌️'],['g',79,'👩‍🔬','🧤']];
+let S=st.get('dig_s',null),CL=st.get('dig2_cls',null),TR=null,ti=0,scr='home',ep=0,cur=0,cc=null,cracks=0,found=0,goal=0,got=[],order=[],busy=false,snd=true,au;
+const save=()=>S&&st.set('dig_s',S),saveC=()=>st.set('dig2_cls',CL),who=()=>TR&&TR[ti]?TR[ti].n:'',tm=()=>TR&&TR[ti]&&TR[ti].t||'';
+const later=(f,ms)=>{const e=ep;setTimeout(()=>{if(e===ep)f()},ms)};
+/* sound */
+function tn(f,d=.12,ty='square',v=.08,o=0){if(!snd)return;try{au=au||new(window.AudioContext||window.webkitAudioContext)();au.state=='suspended'&&au.resume();const x=au.createOscillator(),g=au.createGain(),t=au.currentTime+o;x.type=ty;x.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);x.connect(g);g.connect(au.destination);x.start(t);x.stop(t+d)}catch(e){}}
+const FX={s:()=>tn(140,.15,'sine',.4),p:()=>{tn(1400,.2,'triangle',.15);tn(100,.2,'sine',.4)},b:()=>{tn(3000,.08,'sawtooth',.03);tn(2600,.08,'sawtooth',.03,.1)},layer:()=>[392,523,659,784].forEach((f,i)=>tn(f,.25,'triangle',.12,i*.08)),bad:()=>tn(130,.3,'sawtooth',.2),good:()=>{tn(660,.15,'triangle',.1);tn(990,.2,'triangle',.1,.1)},fan:()=>[523,523,523,659,784,659,784,1047,1319].forEach((f,i)=>tn(f,.3,'triangle',.14,i*.15))};
+const fx=n=>FX[n]&&FX[n]();
+/* views */
+function view(h,s){ep++;scr=s||'home';closeM();$('#view').innerHTML=h;bar()}
+function modal(h){closeM();const d=document.createElement('div');d.id='modal';d.innerHTML=`<div class="card col">${h}</div>`;document.body.appendChild(d)}
+function closeM(){const m=$('#modal');if(m)m.remove()}
+function confetti(n=50){for(let i=0;i<n;i++){const c=document.createElement('i');c.className='cf';c.textContent=['✨','⭐','🎉','🟡','💖','🏺'][i%6];c.style.cssText=`left:${rnd(100)}vw;font-size:${1+Math.random()*1.4}rem;animation-delay:${Math.random()*1.2}s;font-style:normal`;document.body.appendChild(c);setTimeout(()=>c.remove(),4500)}}
+function bar(){const sh=S&&scr!='home';
+ $('#bar').innerHTML=`<button id="bB">${scr=='play'?'⬅ Map':'🏠 Home'}</button><b id="who">${sh?'🧭 '+esc(S.name):'Dig It!'}</b>${sh?`<span class="pill">⭐ ${S.pts}</span>`:''}${CL&&sh&&who()?`<span class="pill">🏫 ${esc(who())}${tm()?' ('+esc(tm())+')':''}</span>`:''}<button id="bM">🏛️ Museum</button><button id="bS">${snd?'🔊':'🔇'}</button><button id="bT" title="Teacher menu (hold)">⚙️</button>`;
+ $('#bB').onclick=()=>scr=='play'?map():home();$('#bM').onclick=museum;$('#bS').onclick=()=>{snd=!snd;bar()};
+ const tb=$('#bT');let hd;tb.onpointerdown=()=>{tb.textContent='⏳';hd=setTimeout(()=>{tb.textContent='⚙️';openT()},800)};tb.onpointerup=tb.onpointerleave=tb.onpointercancel=()=>{clearTimeout(hd);tb.textContent='⚙️'};tb.onkeydown=e=>{if(e.key==='Enter')openT()}}
+addEventListener('contextmenu',e=>e.preventDefault());
+/* home */
+function home(){TR=null;let m='';for(let i=0;i<18;i++){const z=R(.3,.8);m+=`<i class="mote" style="left:${rnd(100)}%;width:${z}rem;height:${z}rem;animation-duration:${8+rnd(10)}s;animation-delay:-${rnd(15)}s"></i>`}
+ view(`<div class="home" style="position:absolute;inset:0"><div class="bgl"><div class="sun">☀️</div><i class="cl" style="top:8%;animation-delay:-8s">☁️</i><i class="cl" style="top:20%;animation-delay:-25s;font-size:2rem">☁️</i><div class="walker">🧑‍🔬</div>${m}</div>
+ <div class="scr" style="z-index:1"><div class="big bob">⛏️</div><h1>DIG IT!</h1><p style="font-weight:700;background:#fff;border:.2rem solid var(--ink);border-radius:1rem;padding:.2rem 1rem">Dig a real trench, layer by layer, and find hidden treasures!</p>
+ <input id="nm" maxlength="18" placeholder="Type your name" aria-label="Your name" value="${esc(S?S.name:st.get('dig_name',''))}"><button class="pk" id="go" style="font-size:1.8rem;padding:.7rem 2.5rem">⛏️ Start digging!</button>
+ ${CL?`<span class="pill">🏫 ${CL.teams?'Team':'Class'} mode: ${esc(CL.label)} (${CL.names.length} students)</span>`:''}</div></div>`);
+ const go=()=>{const n=$('#nm').value.replace(/\s+/g,' ').trim().slice(0,18)||(CL?CL.label:'Explorer');st.set('dig_name',n);if(!S||S.name!==n){S={name:n,stars:{},mus:{},pts:0};if(CL){CL.pts={};CL.tpts={};saveC()}}save();fx('good');map()};
+ $('#go').onclick=go;$('#nm').onkeydown=e=>{if(e.key==='Enter')go()}}
+function map(){TR=null;const d5=SITES.slice(0,5).every((s,i)=>S.stars[i]);
+ view(`<div class="scr" style="background:linear-gradient(#ffd98a,#b5703a)"><h2 style="color:var(--ink)">${esc(S.name)}, pick a dig site!</h2><div class="sites">${SITES.map((s,i)=>{const lk=i==5&&!d5;return`<button class="site" data-i="${i}" ${lk?'disabled':''}><span class="e">${lk?'🔒':s.e}</span><b>${s.n}</b><small>${lk?'Finish all 5 sites to unlock':s.w}</small><small>${S.stars[i]?'⭐'.repeat(S.stars[i]):'Not dug yet'}</small></button>`}).join('')}</div></div>`,'map');
+ $$('.site').forEach(b=>b.onclick=()=>play(+b.dataset.i))}
+/* play */
+function play(i){cur=i;const s=SITES[i];cracks=0;found=0;got=[];order=shuf(s.it.map((_,k)=>k));goal=s.it.length;if(CL){TR=mkTurns();ti=0;goal=TR.length}else TR=null;
+ view(`<div class="act"><div class="ask" id="say"></div><div class="scene" id="sc" style="--s0:${s.sky[0]};--s1:${s.sky[1]};--c0:${s.c[0]};--c1:${s.c[1]}"><div class="sun">☀️</div><i class="cl" style="top:5%;animation-delay:-5s">☁️</i><i class="cl" style="top:14%;animation-delay:-20s;font-size:2rem">☁️</i><div class="hz">${s.hz}</div>
+ <div class="grd"><div class="bn b0"><i>Topsoil</i></div><div class="bn b1"><i>Hard clay</i></div><div class="bn b2"><i>Artefact layer</i></div></div>
+ <div class="pit" id="pit"><div class="rays"></div><button class="art" id="art" aria-label="Treasure"></button></div><div class="pile" id="pile"></div><i class="flag" style="left:calc(var(--px,50%) - 11%)">🚩</i><i class="flag" style="left:calc(var(--px,50%) + 8%)">🚩</i>
+ ${CH.map(c=>`<div class="ch ${c[0]=='p'||c[0]=='b'?'rt':''}" data-k="${c[0]}" style="left:${c[1]}%;animation-delay:-${rnd(20)/10}s">${c[2]}<small>${c[3]}</small></div>`).join('')}${SPOTS.map(x=>`<button class="spot" data-x="${x}" style="left:${x}%" aria-label="Dig here"><b>⛏️</b>DIG HERE</button>`).join('')}<span class="pill dp" id="dp"></span></div>
+ <div class="steps" id="stp"></div><div class="tools">${[['s','🥄','Shovel','Topsoil'],['p','⛏️','Pickaxe','Hard clay'],['b','🖌️','Brush','Artefact layer'],['g','🧤','Gloves','Lift it out']].map(t=>`<button class="tl" data-t="${t[0]}" style="background:${{s:'#8cf36b',p:'#ffb454',b:'#7fdcff',g:'#ff9ccf'}[t[0]]}"><b>${t[1]} ${t[2]}</b><small>${t[3]}</small></button>`).join('')}</div><div class="tray" id="tray"></div></div>`,'play');
+ $$('.tl').forEach(b=>b.onclick=()=>hit(b.dataset.t));$$('.ch').forEach(c=>c.onclick=()=>hit(c.dataset.k));$$('.spot').forEach(b=>b.onclick=()=>pickSpot(+b.dataset.x));$('#sc').addEventListener('click',e=>{const sc=$('#sc');if(!cc||cc.spot!=null||e.target.closest('.ch'))return;const r=sc.getBoundingClientRect();pickSpot(Math.max(28,Math.min(72,Math.round((e.clientX-r.left)/r.width*100))))});newPit()}
+function newPit(){if(CL&&found&&found%order.length==0)order=shuf(order);cc={l:0,p:0,crk:false,got:false,spot:null,a:SITES[cur].it[order[found%order.length]]};$('#sc').classList.add('pickm');sync();say((who()?'🎯 '+esc(who())+': ':'')+'Choose where to dig: tap a glowing ⛏️ spot on the ground!');if(CL&&TR)call()}
+function absent(){const c=TR[ti],j=TR.findIndex((x,k)=>k>ti&&x.t==c.t&&x.n!=c.n);if(j>0){[TR[ti],TR[j]]=[TR[j],TR[ti]]}else if(!c.sk){c.sk=1;TR.push(TR.splice(ti,1)[0])}else TR.splice(ti,1)}
+function call(){const t=TR[ti],L=['Starter','Explorer','Expert'][t.lv-1];modal(`<div class="big bob">📣</div><h2>Next up!</h2>${t.t?`<div class="pill">🚩 ${esc(t.t)}</div>`:''}<div style="font-size:3rem;font-weight:700;color:var(--pink)">${esc(t.n)}</div><p>Please come to the board.${CL.plan.lv?' Level: <b>'+L+'</b>':''}</p><div class="row"><button id="ab">🙋 Absent? Call another</button><button class="gr2" id="rd">I am ready!</button></div>`);fx('good');
+ $('#ab').onclick=()=>{absent();if(ti>=TR.length){closeM();finish()}else call()};$('#rd').onclick=()=>{closeM();say('🎯 '+esc(who())+': choose where to dig. Tap a glowing ⛏️ spot on the ground!')}}
+function pickSpot(x){if(!cc||cc.spot!=null||$('#modal'))return;cc.spot=x;const sc=$('#sc');sc.classList.remove('pickm');sc.style.setProperty('--px',x+'%');fx('good');const pos={s:x-17,g:x-27,p:x+13,b:x+22};$$('.ch').forEach(c=>{c.classList.add('walk');c.style.left=pos[c.dataset.k]+'%';setTimeout(()=>c.classList.remove('walk'),950)});say(LY[0].m)}
+function say(m){const e=$('#say');if(e)e.innerHTML='👩‍🔬 Dr. Meena: '+m}
+function sync(){const d=cc.l>=3?60:20*(cc.l+cc.p/LY[cc.l].need);
+ $('#stp').innerHTML=['🥄 1. Topsoil','⛏️ 2. Hard clay','🖌️ 3. Artefact layer','🧤 4. Lift it out'].map((x,i)=>`<span class="${cc.l>i?'ok':cc.l==i?'now':''}">${cc.l>i?'✔ ':''}${x}${cc.l==i&&i<3?' '+cc.p+'/'+LY[i].need:''}</span>`).join('');
+ $('#pit').style.height=d+'%';$('#pit').classList.toggle('rdy',cc.l==3);$('#pile').style.setProperty('--pl',.2+d/60*1.2);
+ const a=$('#art');a.textContent=cc.a[0];a.className='art'+(cc.l==3?' rdy':cc.l==2?' dim':'')+(cc.crk?' crk':'');
+ $('#dp').textContent='Depth: '+Math.round(d/60*100)+' cm';$('#tray').innerHTML=goal>8?got.slice(-7).map(x=>`<span>${x}</span>`).join('')+`<span style="width:auto;padding:0 .6rem;font-size:1.2rem">${found}/${goal}</span>`:[...Array(goal)].map((_,i)=>`<span>${got[i]||'❓'}</span>`).join('')}
+function pts(n){const d=n<0?-Math.min(-n,S.pts):n;S.pts+=d;if(CL&&TR){const w=who(),t=tm();CL.pts[w]=Math.max(0,(CL.pts[w]||0)+d);if(t)CL.tpts[t]=Math.max(0,(CL.tpts[t]||0)+d);saveC()}save();bar()}
+function fling(t){const sc=$('#sc');for(let i=0;i<8;i++){const e=document.createElement('i');e.className='clod';e.textContent=t=='b'?'✨':'●';e.style.cssText=`--dx:${R(-130,130)}px;color:var(--c1);animation-delay:${i*30}ms`;sc.appendChild(e);setTimeout(()=>e.remove(),1100)}}
+function pow(t){const e=document.createElement('b');e.className='pow';e.textContent=t;$('#sc').appendChild(e);setTimeout(()=>e.remove(),950)}
+function hit(t){if(busy||!cc||$('#modal'))return;if(cc.spot==null)return say('First choose where to dig: tap a glowing ⛏️ spot on the ground!');
+ if(t=='g'){if(cc.l<3)return say('Gloves are for lifting the treasure once it is fully uncovered. Keep digging!');return grab()}
+ if(cc.l>=3)return say('Treasure uncovered! Put on the 🧤 gloves and lift it out gently.');
+ busy=true;const ch=$(`.ch[data-k="${t}"]`);ch.classList.add('hit');setTimeout(()=>ch.classList.remove('hit'),500);
+ setTimeout(()=>{const L=LY[cc.l];
+  if(t==L.t){cc.p++;fling(t);fx(t);pow(POW[t][rnd(2)]);
+   if(cc.p>=L.need){cc.l++;cc.p=0;fx('layer');pow('LAYER CLEARED!');if(cc.l==3)say('💎 Treasure uncovered! Archaeologists wear gloves so oil and dirt do not damage it. Tap 🧤 Gloves!');else say(LY[cc.l].m)}else say(['Nice swing!','Keep going!','Almost through this layer!'][cc.p%3])}
+  else{fx('bad');pow('OOPS!');const sc=$('#pit');sc.classList.remove('shk');void sc.offsetWidth;sc.classList.add('shk');
+   if(cc.l==2&&!cc.crk){cc.crk=true;cracks++;pts(-5);say('CRACK! 💥 The '+TN[t]+' damaged the treasure. In the artefact layer, use the brush!')}
+   else say(cc.l==0?'Topsoil is soft and loose. A shovel is the right tool!':cc.l==1?'This clay is rock hard! Use the pickaxe.':'Too rough for this delicate layer. Use the brush!')}
+  sync();busy=false},280)}
+function grab(){if(cc.l<3||cc.got)return;cc.got=true;found++;got.push(cc.a[0]);pts(cc.crk?10:15);fx('good');S.mus[SITES[cur].n+(CL?cc.a[1]:found)]={e:cc.a[0],n:cc.a[1],w:SITES[cur].n};save();confetti(25);sync();
+ modal(`<div class="big bob">${cc.a[0]}</div><h2>${cc.a[1]}</h2><p>${cc.a[2]}</p><button class="gr2" id="q">Next: what does it tell us? 🧠</button>`);$('#q').onclick=quiz}
+function quiz(){const ok=cc.a[3],o=shuf([ok,...shuf([...new Set(ALLT)].filter(x=>x!=ok)).slice(0,CL&&TR&&CL.plan.lv?TR[ti].lv:2)]);
+ modal(`<div style="font-size:3rem">${cc.a[0]}</div><h2>🧠 What does this tell us?</h2>${o.map(x=>`<button class="opt" data-ok="${x==ok?1:0}">${esc(x)}</button>`).join('')}<div id="qf"></div>`);
+ $$('.opt').forEach(b=>b.onclick=()=>{$$('.opt').forEach(x=>{x.disabled=true;if(x.dataset.ok=='1')x.classList.add('gr2')});const g=b.dataset.ok=='1';if(g){pts(10);confetti(20);fx('good')}else{b.classList.add('pk');fx('bad')}
+  $('#qf').innerHTML=`<p>${g?'🎉 Correct! +10 points!':'Not quite. The green answer is right.'}</p><button class="gr2" id="nx">Add to my museum ➜</button>`;$('#nx').onclick=nextT})}
+function nextT(){closeM();if(CL&&TR){ti++;if(ti>=TR.length)finish();else newPit()}else if(found>=goal)finish();else newPit()}
+function finish(){const s=cracks==0?3:(CL&&TR?cracks/Math.max(1,TR.length)<=.2:cracks<3)?2:1;S.stars[cur]=Math.max(S.stars[cur]||0,s);save();confetti(70);fx('fan');
+ const all=SITES.every((x,i)=>S.stars[i]),d5=SITES.slice(0,5).every((x,i)=>S.stars[i]);
+ modal(`<div class="big bob">🏆</div><h2>${SITES[cur].n} complete!</h2><p style="font-size:2rem">${'⭐'.repeat(s)}</p><p>${s==3?'Perfect! Not one crack!':s==2?'Great digging! A little more care with the brush next time.':'You found everything! Use the right tool for each layer.'}</p>${cur==4&&d5&&!S.stars[5]?'<p>🔓 Bonus site unlocked: Senthurai!</p>':''}<button class="pk" id="nx">${all?'🎉 Claim your final prize!':'Back to the map'}</button>`);$('#nx').onclick=()=>all?finale():map()}
+/* grand finale */
+function finale(){if(CL)return winners();const stars=Object.values(S.stars).reduce((a,b)=>a+b,0),m=Object.values(S.mus);let tw='';for(let i=0;i<30;i++)tw+=`<i class="tw" style="left:${rnd(98)}%;top:${rnd(95)}%;animation-delay:-${rnd(20)/10}s;font-size:${R(.8,1.8)}rem">${['✨','⭐','🌟'][i%3]}</i>`;
+ view(`<div class="scr fin"><div class="rayss"></div>${tw}<div class="trophy">🏆</div><h1>${'DIG MASTER!'.split('').map((c,i)=>`<span style="animation-delay:${i*.1}s">${c==' '?'&nbsp;':c}</span>`).join('')}</h1>
+ <div class="card col"><div class="cert">🏅 Certificate 🏅<br>${esc(S.name)} is a Junior Archaeologist!<br><small>${m.length} treasures found · ${stars}/18 stars · ⭐ ${S.pts} points</small></div><p>You excavated all six dig sites from Egypt to Senthurai!</p><div class="mus">${m.map(x=>`<div><i>${x.e}</i>${esc(x.n)}</div>`).join('')}</div><div class="row"><button class="pk" id="pa">🔄 Play again</button><button id="hm">🏠 Home</button></div></div></div>`,'fin');
+ const e=ep;fx('fan');confetti(80);let n=0;const iv=setInterval(()=>{if(e!==ep)return clearInterval(iv);fireworks();if(++n%6==0){confetti(40);fx('fan')}},450);
+ $('#pa').onclick=()=>{S={name:S.name,stars:{},mus:{},pts:0};save();map()};$('#hm').onclick=home}
+function fireworks(){const f=$('.fin');if(!f)return;const col=['#ffd23f','#ff4f8b','#7dff6a','#5ad7ff','#fff'][rnd(5)],d=document.createElement('div');d.className='burst';d.style.cssText=`left:${rnd(80)+10}%;top:${rnd(45)+5}%`;let h='';for(let i=0;i<18;i++){const a=i/18*6.283,r=R(60,110);h+=`<i style="--dx:${Math.cos(a)*r}px;--dy:${Math.sin(a)*r}px;background:${col}"></i>`}d.innerHTML=h;f.appendChild(d);tn(R(300,900),.2,'sine',.05);setTimeout(()=>d.remove(),1400)}
+function museum(){const m=Object.values(S?S.mus:{});modal(`<h2>🏛️ My museum</h2><p class="sm">${m.length} treasures found</p><div class="mus">${m.map(x=>`<div><i>${x.e}</i>${esc(x.n)}<br><small>${esc(x.w)}</small></div>`).join('')||'<p>Nothing yet. Go dig!</p>'}</div><button class="pk" id="c">Close</button>`);$('#c').onclick=closeM}
+/* ===== teacher menu: class mode (Auto class code + Manual) ===== */
+const gcd=(a,b)=>b?gcd(b,a%b):a,lcm=(a,b)=>a/gcd(a,b)*b,MAXQ=80,pplan=()=>({mode:'fair',q:1,lv:1});
+let pt=null;
+function calc(g,p){const sz=g.map(t=>t.names.length),n=sz.reduce((a,b)=>a+b,0),L=sz.reduce(lcm,1);return{sz,n,L,q:p.q||1,ok:L*g.length<=MAXQ}}
+function lvCount(g){const r=[0,0,0];g.forEach(t=>{const m=t.names.length;for(let k=0;k<m;k++)r[2-Math.floor(k*3/m)]++});return r}
+const groupsNow=()=>CL.teams||[{name:CL.label,names:CL.names}],tv=t=>{const v=CL.tpts[t.name]||0;return CL.plan.mode!='lcm'?+(v/t.names.length).toFixed(1):v};
+function mkTurns(){const p=CL.plan,g=groupsNow(),k=calc(g,p),lv={};
+ g.forEach(t=>{const a=shuf(t.names).sort((x,y)=>(CL.pts[y]||0)-(CL.pts[x]||0));a.forEach((n,j)=>lv[n]=3-Math.floor(j*3/a.length))});
+ return g.map(t=>{const r=p.mode=='lcm'&&k.ok?k.L/t.names.length:k.q,o=shuf(t.names),L=[];for(let c=0;c<r;c++)o.forEach(n=>L.push({n,t:CL.teams?t.name:'',lv:p.lv?lv[n]:2}));L.forEach((x,j)=>x.key=(j+.5)/L.length);return L}).flat().sort((a,b)=>a.key-b.key)}
+function modeHTML(){const{g,p}=pt,k=calc(g,p);if(p.mode=='lcm'&&!k.ok)p.mode='fair';const lc=p.mode=='lcm',lv=lvCount(g),mu=g.length>1;
+ return `<div class="col"><b>🎮 Game mode</b><div class="row"><button data-pa="mode" data-v="fair" class="${lc?'':'on'}">⚖️ Fair mode</button><button data-pa="mode" data-v="lcm" class="${lc?'on':''}" ${k.ok?'':'disabled'}>🔢 LCM mode</button><button data-pa="lv" class="${p.lv?'on':''}">📶 Levels: ${p.lv?'ON':'OFF'}</button></div>
+ <p class="sm">${lc?(mu?`Teams of ${k.sz.join(' and ')}, LCM = ${k.L}: each team digs ${k.L} times (${k.sz.map(s=>k.L/s).join(' / ')} per student), ${k.L*g.length} digs per site.`:`${k.n} students, 1 dig each, ${k.n} digs per site.`):`Every student digs <b>${k.q}</b> time${k.q>1?'s':''} <button data-pa="q" data-v="-1">−</button><button data-pa="q" data-v="1">+</button> = ${k.n*k.q} digs per site.${mu?' Teams are ranked by average points.':''}`}${k.ok?'':` LCM would need ${k.L*g.length} digs, so Fair mode is used.`}</p>
+ <p class="sm">${p.lv?`Levels: Starter ${lv[0]}, Explorer ${lv[1]}, Expert ${lv[2]} students (quiz choices: 2, 3, 4). Top scorers move up.`:'Everyone gets the same quiz.'}</p></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pa]');if(!b||!pt)return;const a=b.dataset.pa,p=pt.p;if(a=='mode')p.mode=b.dataset.v;else if(a=='lv')p.lv=+!p.lv;else p.q=Math.max(1,Math.min(5,calc(pt.g,p).q+ +b.dataset.v));if(pt.save)pt.save();pt.re()});
+const gmodal=()=>{modal(modeHTML()+'<button id="gb">Back</button>');$('#gb').onclick=openT};
+const CC={plan:pplan(),sel:[],code:st.get('dig_code',''),lib:null,cls:'',msg:'',busy:false,tab:'auto',man:st.get('dig2_man','')};
+function openT(){modal(`<h2>Teacher menu</h2><p>${CL?`${CL.teams?'Team':'Class'} mode ON: ${esc(CL.label)}, ${CL.names.length} students`:'Class mode is OFF (solo play).'}</p><div class="row"><button id="t1">🏫 Class setup</button>${CL?'<button id="t2">🏆 Leaderboard</button><button id="t6">🎮 Game mode</button><button id="t3">Switch to solo</button>':''}<button id="t7">🎉 End game: winners</button><button id="t4">Reset my progress</button><button class="pk" id="t5">Close</button></div>`);
+ $('#t5').onclick=closeM;$('#t1').onclick=()=>{setup();if(!CC.lib&&CC.code&&!CC.busy&&CC.tab=='auto')loadCode(CC.code)};
+ if($('#t2'))$('#t2').onclick=board;
+ if($('#t6'))$('#t6').onclick=()=>{pt={g:groupsNow(),p:CL.plan,save:saveC,re:gmodal};gmodal()};
+ if($('#t3'))$('#t3').onclick=()=>{CL=null;TR=null;st.set('dig2_cls',null);closeM();if(scr=='home')home();else bar()};
+ $('#t7').onclick=()=>{closeM();if(CL)winners();else if(S)finale();else home()};
+ $('#t4').onclick=()=>{S=null;st.set('dig_s',null);if(CL){CL.pts={};CL.tpts={};saveC()}closeM();home()}}
+const medal=i=>['🥇','🥈','🥉'][i]||i+1;
+const lbgrid=a=>`<div class="lbg" style="--c:${Math.min(5,Math.max(1,Math.ceil(a.length/7)))}">${a.map((x,i)=>`<div><b>${i+1}</b><span>${esc(x[0])}</span><b>${x[1]}</b></div>`).join('')}</div>`;
+const teamRow=()=>CL.teams?CL.teams.map(t=>[t.name,tv(t)]).sort((a,b)=>b[1]-a[1]):null;
+function board(){const r=CL.names.map(n=>[n,CL.pts[n]||0]).sort((a,b)=>b[1]-a[1]),t=teamRow();
+ modal(`<h2>🏆 Leaderboard</h2>${t?`<div class="row">${t.map((x,i)=>`<span class="pill">${medal(i)} ${esc(x[0])}: ${x[1]}</span>`).join('')}</div>${CL.plan.mode!='lcm'?'<p class="sm">Team score = average points per student</p>':''}`:''}${lbgrid(r)}<button id="b">Back</button>`);$('#b').onclick=openT}
+function winners(){const all=CL.names.map(n=>[n,CL.pts[n]||0]).sort((a,b)=>b[1]-a[1]),mx=all.length?all[0][1]:0,top=mx>0?all.filter(x=>x[1]==mx).map(x=>x[0]):[],t=teamRow();let head='No points yet';
+ if(t&&t[0][1]>0){const w=t.filter(x=>x[1]==t[0][1]);head=w.length>1?'It is a tie: '+w.map(x=>esc(x[0])).join(' & ')+'!':'Team '+esc(t[0][0])+' wins!'}else if(!t&&top.length)head=top.length>1?'Joint champions!':esc(top[0])+' is the champion!';
+ view(`<div class="scr fin"><div class="rayss"></div><div class="trophy">🏆</div><h1>${head}</h1><div class="card col">${t?`<div class="row">${t.map((x,i)=>`<span class="pill">${medal(i)} ${esc(x[0])}: ${x[1]}</span>`).join('')}</div>`:''}${top.length?`<p>🏅 Top scorer${top.length>1?'s':''}: <b>${top.length>4?top.length+' students':top.map(esc).join(' & ')}</b> (${mx} points)</p>`:''}${lbgrid(all)}<div class="row"><button class="pk" id="pa">🔄 Play again</button><button id="hm">🏠 Home</button></div></div></div>`,'fin');
+ const e=ep;fx('fan');confetti(80);let n=0;const iv=setInterval(()=>{if(e!==ep)return clearInterval(iv);fireworks();if(++n%6==0){confetti(40);fx('fan')}},450);
+ $('#pa').onclick=()=>{S={name:S?S.name:CL.label,stars:{},mus:{},pts:0};CL.pts={};CL.tpts={};saveC();save();map()};$('#hm').onclick=home}
+async function loadCode(c){c=(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!=8){CC.msg='A class code has 8 letters and numbers.';return setup()}CC.busy=true;CC.msg='Loading...';setup();
+ try{const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),15000),r=await fetch(fbUrl(c),{signal:ctl.signal});clearTimeout(to);
+  if(!r.ok)CC.msg=r.status==404?'Code not found. Check it and try again.':'Could not load (error '+r.status+').';
+  else{let lib=null;try{lib=JSON.parse((await r.json()).fields.lib.stringValue)}catch(e){}
+   if(!lib||typeof lib!=='object'||Array.isArray(lib))CC.msg='This code has data the game cannot read. Save your class list again.';
+   else{CC.lib=lib;CC.code=c;st.set('dig_code',c);const ks=Object.keys(lib);CC.sel=ks.length==1?[ks[0]]:ks.filter(k=>CC.sel.includes(k));CC.msg=ks.length?'':'That code has no classes yet.'}}
+ }catch(e){CC.msg='Could not reach the cloud. Check the internet and try again.'}CC.busy=false;setup()}
+function groupsOf(k){const c=CC.lib&&CC.lib[k],out=[],seen=new Set();if(c&&Array.isArray(c.g))c.g.slice(0,c.n||c.g.length).forEach((g,i)=>{const names=String((g&&g.txt)||'').split(/[,;\n]+/).map(x=>x.trim()).filter(x=>x&&!seen.has(x)&&seen.add(x));if(names.length)out.push({name:String(g&&g.name||'').trim()||'Team '+(i+1),names})});return out}
+function chosen(){const k=CC.sel.filter(x=>CC.lib&&CC.lib[x]);if(k.length==1)return groupsOf(k[0]);const t=k.map(x=>({name:x,names:groupsOf(x).flatMap(g=>g.names)})).filter(x=>x.names.length);return t.map(x=>({name:x.name,names:x.names.map(n=>t.filter(y=>y.names.includes(n)).length>1?n+' ('+x.name+')':n)}))}
+function setup(){let h=`<div class="scr home"><div class="card col" style="width:min(56rem,96%)"><h2>Class setup</h2><div class="row"><button id="ta" class="${CC.tab=='auto'?'on':''}">☁️ Auto: class code</button><button id="tm" class="${CC.tab=='man'?'on':''}">✍️ Manual: type names</button></div>`,g=[];
+ if(CC.tab=='man')h+=`<p class="sm">One name per line.</p><textarea id="nm" rows="6">${esc(CC.man)}</textarea><button class="pk" id="gm">START CLASS MODE</button>`;
+ else if(!CC.lib)h+=`<p>Enter your class code (same as Maths Champion).</p><div class="row"><input id="code" maxlength="11" placeholder="XXXX-XXXX" value="${esc(CC.code?fmt(CC.code):'')}"><button class="pk" id="ld" ${CC.busy?'disabled':''}>Load class</button></div>`;
+ else{const ks=Object.keys(CC.lib);h+=`<p>Class code <b>${esc(fmt(CC.code))}</b>. Tick one class, or 2 or more to make them compete as teams.</p><div class="row">${ks.map((k,i)=>`<button class="cl2 ${CC.sel.includes(k)?'on':''}" data-i="${i}">${CC.sel.includes(k)?'✔ ':''}${esc(k)}</button>`).join('')}<button id="chg">Change code</button></div>`;
+  g=CC.sel.length?chosen():[];if(g.length){const n=g.reduce((a,x)=>a+x.names.length,0),t=g.length>1;pt={g,p:CC.plan,re:setup};h+=`<h2>${t?'🚩 Team mode: '+g.map(x=>esc(x.name)+' ('+x.names.length+')').join(' vs '):'🏫 Class mode: '+n+' students'}</h2>${modeHTML()}<button class="pk" id="ga">START ${t?'TEAM':'CLASS'} MODE</button>`}}
+ if(CC.msg)h+=`<p class="err">${esc(CC.msg)}</p>`;
+ view(h+'<div class="row"><button id="hm">Back to game</button></div></div></div>');
+ $('#ta').onclick=()=>{CC.tab='auto';setup()};$('#tm').onclick=()=>{CC.tab='man';setup()};
+ if($('#ld')){$('#ld').onclick=()=>loadCode($('#code').value);$('#code').onkeydown=e=>{if(e.key==='Enter')loadCode(e.target.value)}}
+ $$('.cl2').forEach(b=>b.onclick=()=>{const k=Object.keys(CC.lib)[+b.dataset.i];CC.sel=CC.sel.includes(k)?CC.sel.filter(x=>x!=k):[...CC.sel,k];setup()});
+ if($('#chg'))$('#chg').onclick=()=>{CC.lib=null;CC.sel=[];CC.msg='';setup()};
+ if($('#ga'))$('#ga').onclick=()=>startClass(g,CC.sel.join(' vs '));
+ if($('#gm'))$('#gm').onclick=()=>{CC.man=$('#nm').value;st.set('dig2_man',CC.man);const n=[...new Set(CC.man.split('\n').map(x=>x.trim()).filter(Boolean))];if(!n.length){CC.msg='Type at least one name.';return setup()}CC.msg='';startClass([{name:'Manual class',names:n}],'Manual class')};
+ $('#hm').onclick=home}
+function startClass(g,l){CL={label:l,names:shuf(g.flatMap(x=>x.names)),teams:g.length>1?g.map(x=>({name:x.name,names:shuf(x.names)})):null,pts:{},tpts:{},plan:{...CC.plan}};TR=null;saveC();S=null;st.set('dig_s',null);home()}
+/* fit every screen and popup to one screen: shrink the rem size until nothing overflows */
+(()=>{const root=document.documentElement;let raf=0;
+const base=()=>innerWidth<=700?innerWidth*.038:Math.min(innerWidth*.015,innerHeight*.026);
+function bad(){const m=document.querySelector('#modal .card');if(m){const r=m.getBoundingClientRect();if(m.scrollHeight>m.clientHeight+1||m.scrollWidth>m.clientWidth+1||r.height>innerHeight*.95||r.width>innerWidth*.97)return 1}
+ const v=document.querySelector('.scr');if(v&&(v.scrollHeight>v.clientHeight+1||v.scrollWidth>v.clientWidth+1))return 1;
+ const a=document.querySelector('.act'),sc=document.getElementById('sc');if(a&&sc&&(sc.offsetHeight<a.clientHeight*.4||a.scrollHeight>a.clientHeight+1))return 1;
+ const b=document.getElementById('bar');return b&&b.scrollWidth>b.clientWidth+1?1:0}
+function fit(){raf=0;let f=base();root.style.fontSize=f+'px';for(let i=0;i<30&&bad();i++){f*=.94;root.style.fontSize=f+'px'}}
+const q=()=>{if(!raf)raf=requestAnimationFrame(fit)};
+new MutationObserver(q).observe(document.body,{childList:true,subtree:true});addEventListener('resize',q);if(document.fonts)document.fonts.ready.then(q)})();
+home();
+</script></body></html>
